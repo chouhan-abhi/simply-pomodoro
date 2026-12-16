@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simply pomodoro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body data-mode="focus" data-status="idle">
+  <main class="app-shell">
+    <!-- Top 70%: Light Pastel Green Timer Section -->
+    <section class="timer-section" aria-label="Pomodoro Timer">
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring-track" cx="100" cy="100" r="88" />
+          <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="timer-center" id="timerCenter" title="Click to Start / Pause">
+          <img src="icons/focus-axe.png" alt="Ready to focus" class="focus-axe" id="focusAxe" />
+          <img src="icons/break-cup.png" alt="Time for a break" class="break-cup" id="breakCup" />
+          <div class="time-display" id="timeDisplay">25:00</div>
+          <div class="session-sub" id="sessionSub">Ready</div>
+        </div>
+      </div>
+
+      <!-- Popout-only bottom-center 3 buttons: Reset, +5 min, Back to window -->
+      <div class="popout-controls">
+        <button class="pop-pill-btn" id="popResetBtn" title="Reset timer" aria-label="Reset timer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+
+        <button class="pop-pill-btn accent" id="popAdd5Btn" title="Add 5 minutes" aria-label="Add 5 minutes">
+          +5m
+        </button>
+
+        <button class="pop-pill-btn" id="popBackBtn" title="Move back to window" aria-label="Move back to window">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom 30%: Dark Pastel Green Controls & Tasks -->
+    <section class="bottom-section" aria-label="Controls and Tasks">
+      <div class="controls-bar">
+        <span class="mode-badge" id="modeBadge">Focus</span>
+
+        <div class="primary-controls">
+          <button class="icon-btn" id="resetBtn" title="Reset" aria-label="Reset timer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <button class="play-btn" id="playPauseBtn" aria-label="Start timer">
+            <span id="playPauseLabel">Start</span>
+          </button>
+          <button class="icon-btn" id="skipBtn" title="Next session" aria-label="Next session">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4" />
+              <line x1="19" y1="5" x2="19" y2="19" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="utility-btns">
+          <button class="icon-btn" id="popoutBtn" title="Pop out timer" aria-label="Pop out timer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="14" rx="3" />
+              <rect x="12" y="10" width="7" height="6" rx="1.5" fill="currentColor" fill-opacity="0.25" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Open settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="tasks-area">
+        <form class="todo-form" id="todoForm" autocomplete="off">
+          <input
+            type="text"
+            id="todoInput"
+            class="todo-input"
+            placeholder="Add a task..."
+            maxlength="80"
+            aria-label="New task"
+          />
+          <button type="submit" class="todo-add-btn" title="Add task" aria-label="Add task">+</button>
+        </form>
+
+        <ul class="todo-list" id="todoList" aria-label="Tasks"></ul>
+        <div class="todo-empty" id="todoEmpty">No tasks yet</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button class="icon-btn soft-btn" id="closeSettingsBtn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-grid">
+        <label class="setting-field">
+          <span>Focus (min)</span>
+          <input type="number" id="focusMinInput" min="1" max="120" />
+        </label>
+        <label class="setting-field">
+          <span>Break (min)</span>
+          <input type="number" id="shortMinInput" min="1" max="60" />
+        </label>
+        <label class="setting-field">
+          <span>Long Break</span>
+          <input type="number" id="longMinInput" min="1" max="60" />
+        </label>
+        <label class="setting-field">
+          <span>Long Interval</span>
+          <input type="number" id="intervalInput" min="2" max="10" />
+        </label>
+        <label class="setting-field">
+          <span>Water (min)</span>
+          <input type="number" id="waterMinInput" min="5" max="180" />
+        </label>
+        <label class="setting-field">
+          <span>Clock style</span>
+          <select id="animSelect">
+            <option value="scroll">Digits scroll</option>
+            <option value="type">Delete &amp; type</option>
+            <option value="flip">Soft flip</option>
+            <option value="none">Instant</option>
+          </select>
+        </label>
+        <label class="setting-field full-width">
+          <span>Focus ambient sound</span>
+          <select id="ambientSelect">
+            <option value="none">Off</option>
+            <option value="white">Soft White Noise</option>
+            <option value="tick">Gentle Ticking</option>
+            <option value="typing">Soft Typing</option>
+            <option value="rain">Rain Breeze</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="settings-toggles">
+        <label class="toggle-row">
+          <span>Water reminder</span>
+          <input type="checkbox" id="waterToggle" />
+        </label>
+        <label class="toggle-row">
+          <span>Auto-start next session</span>
+          <input type="checkbox" id="autoStartToggle" />
+        </label>
+        <label class="toggle-row">
+          <span>Desktop notifications</span>
+          <input type="checkbox" id="notifToggle" />
+        </label>
+        <label class="toggle-row">
+          <span>Completion chime</span>
+          <input type="checkbox" id="soundToggle" />
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <span class="dev-tag">Developed by @dracket</span>
+        <button type="button" class="save-btn" id="saveSettingsBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

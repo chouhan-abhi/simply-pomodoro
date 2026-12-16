@@ -1,0 +1,29 @@
+{
+  "name": "pastel-pomodoro-chrome",
+  "version": "1.0.0",
+  "description": "Minimal pastel Pomodoro Chrome extension with 70/30 layout, ephemeral tasks, water reminder, and background ambient sounds.",
+  "main": "popup.js",
+  "bin": {
+    "pastel-pomodoro": "bin/cli.js"
+  },
+  "files": [
+    "manifest.json",
+    "background.js",
+    "offscreen.html",
+    "offscreen.js",
+    "popup.html",
+    "popup.css",
+    "popup.js",
+    "icons/",
+    "bin/",
+    "README.md"
+  ],
+  "keywords": [
+    "pomodoro",
+    "chrome-extension",
+    "timer",
+    "productivity",
+    "pastel"
+  ],
+  "license": "MIT"
+}
